@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>happy new year 2027 by ps — ASCII Fireworks</title>
+  <meta name="description" content="Interactive ASCII fireworks celebration wishing happy new year 2027 by ps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Subtle top-right controls -->
+    <header class="controls-bar" id="controlsBar" aria-label="Playback controls">
+      <div class="phase-pills" role="tablist" aria-label="Scene navigation">
+        <button class="pill" data-jump="0" title="Jump to 3">3</button>
+        <button class="pill" data-jump="1.0" title="Jump to 2">2</button>
+        <button class="pill" data-jump="2.0" title="Jump to 1">1</button>
+        <button class="pill" data-jump="3.0" title="Jump to Fireworks">Show</button>
+        <button class="pill" data-jump="7.2" title="Jump to Finale">2027</button>
+      </div>
+      <div class="action-buttons">
+        <button class="ctrl-btn" id="replayBtn" title="Replay countdown (R)" aria-label="Replay">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Replay</span>
+        </button>
+        <button class="ctrl-btn icon-only" id="pauseBtn" title="Pause / Resume (Space)" aria-label="Pause or resume">
+          <svg id="pauseIcon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg id="playIcon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" hidden><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button class="ctrl-btn icon-only" id="soundBtn" title="Toggle fireworks sound (M)" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="soundOffIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          <svg id="soundOnIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button class="ctrl-btn icon-only" id="loopBtn" title="Toggle auto-loop countdown" aria-label="Toggle auto-loop" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </button>
+        <button class="ctrl-btn icon-only" id="codeToggleBtn" title="Show / Hide live code panel (C)" aria-label="Toggle code panel" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </button>
+        <button class="ctrl-btn icon-only" id="fsBtn" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main ASCII Fireworks Stage -->
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="asciiCanvas" aria-label="ASCII fireworks wishing happy new year 2027 by ps"></canvas>
+      <div class="click-hint" id="clickHint">click sky to launch fireworks</div>
+    </main>
+
+    <!-- Bottom Telemetry HUD & Live Scrolling Code Viewer -->
+    <section class="hud-panel" id="hudPanel" aria-label="Live simulation telemetry and code">
+      <div class="telemetry-bar">
+        <div class="telemetry-items">
+          <span class="stat"><span class="stat-label">t</span> <span class="stat-val" id="statTime">0.00</span></span>
+          <span class="stat"><span class="stat-label">rising</span> <span class="stat-val" id="statRising">0</span></span>
+          <span class="stat"><span class="stat-label">bursts</span> <span class="stat-val" id="statBursts">0</span></span>
+          <span class="stat"><span class="stat-label">sparks</span> <span class="stat-val" id="statSparks">0</span></span>
+          <span class="stat"><span class="stat-label">lit cells</span> <span class="stat-val" id="statCells">0</span></span>
+        </div>
+        <div class="telemetry-wish" aria-label="New Year wish">happy new year 2027 by ps</div>
+      </div>
+
+      <div class="code-viewer" id="codeViewer">
+        <div class="code-header">
+          <span class="code-brand">by ps</span>
+          <span class="code-sep">/</span>
+          <span class="code-file">fireworks.js</span>
+          <span class="code-sep">·</span>
+          <span class="code-fn" id="codeFnName">countdown()</span>
+        </div>
+        <div class="code-lines" id="codeLines" aria-hidden="true"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
